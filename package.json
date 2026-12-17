@@ -1,0 +1,78 @@
+{
+  "name": "dsh-ohos-notify",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: system notifications on HarmonyOS PC (and any browser) when an agent finishes a turn, asks a question, or requests approval",
+  "type": "module",
+  "main": "lib/host.js",
+  "types": "lib/host.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/host.d.ts",
+      "default": "./lib/host.js"
+    },
+    "./client": "./lib/client.cjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "build.mjs",
+    "scripts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke": "node build.mjs && node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "notification",
+    "notify",
+    "harmonyos",
+    "openharmony"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.25.6",
+    "@deepseek-ai/schemastery": "^3.18.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaple/dsh-ohos-notify.git"
+  },
+  "homepage": "https://github.com/vaple/dsh-ohos-notify#readme",
+  "bugs": {
+    "url": "https://github.com/vaple/dsh-ohos-notify/issues"
+  }
+}

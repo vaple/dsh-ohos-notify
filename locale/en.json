@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "HarmonyOS notifications",
+    "description": "Shows a system notification when an agent finishes a turn, asks a question, or requests approval, and clicking it returns to that conversation. Configure it from the plugin's row in the Plugins page."
+  }
+}
